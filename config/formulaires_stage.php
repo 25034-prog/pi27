@@ -64,7 +64,8 @@ function fs_stages(PDO $db): array {
             (SELECT COUNT(*) FROM notes_stage n WHERE n.stage_admin_id = sa.id AND n.type = 'jury' AND n.note IS NOT NULL) AS soutenu
         FROM stages_admin sa JOIN etudiants et ON et.id = sa.etudiant_id JOIN utilisateurs u ON u.id = et.utilisateur_id
         LEFT JOIN entreprises en ON en.id = sa.entreprise_id
-        LEFT JOIN conventions_stage cs ON cs.id = (SELECT MAX(c2.id) FROM conventions_stage c2 WHERE c2.stage_admin_id = sa.id)
+        LEFT JOIN (SELECT stage_admin_id, MAX(id) AS id FROM conventions_stage GROUP BY stage_admin_id) derniere ON derniere.stage_admin_id = sa.id
+        LEFT JOIN conventions_stage cs ON cs.id = derniere.id
         LEFT JOIN enseignants e ON e.id = sa.enseignant_id LEFT JOIN utilisateurs ue ON ue.id = e.utilisateur_id
         LEFT JOIN enseignants pr ON pr.id = sa.president_id LEFT JOIN utilisateurs upr ON upr.id = pr.utilisateur_id
         LEFT JOIN enseignants ra ON ra.id = sa.rapporteur_id LEFT JOIN utilisateurs ura ON ura.id = ra.utilisateur_id

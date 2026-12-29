@@ -18,7 +18,8 @@ require_once __DIR__ . '/co_encadrants.php';   // plusieurs encadrants par proje
 require_once __DIR__ . '/niveau_utilisateur.php';
 require_once __DIR__ . '/soutenance.php';   // sout_etapes() : étapes et taux conseillés
 
-const SUIVI_DOSSIER = __DIR__ . '/../uploads/livrables/';
+require_once __DIR__ . '/stockage.php';
+define('SUIVI_DOSSIER', dossier_depots('livrables'));
 const SUIVI_TAILLE_MAX = 50 * 1024 * 1024;
 
 function suivi_installer(PDO $db): void {
@@ -437,7 +438,7 @@ function suivi_traiter(PDO $db, int $uid, string $role): array {
             if (!$st->fetchColumn()) $jalon = 0;
         }
         $nouveau = 'lv_' . $t[0] . $id . '_' . time() . '_' . bin2hex(random_bytes(6)) . '.' . $ext;
-        if (!move_uploaded_file($f['tmp_name'], SUIVI_DOSSIER . $nouveau)) return ['', "Impossible d'enregistrer le fichier.", $cle];
+        if (!deplacer_depot($f['tmp_name'], SUIVI_DOSSIER . $nouveau)) return ['', "Impossible d'enregistrer le fichier.", $cle];
         $db->prepare("INSERT INTO suivi_livrables (type_equipe, equipe_id, jalon_id, titre, commentaire, fichier, nom_original, taille, depose_par) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)")
            ->execute([$t, $id, $jalon ?: null, mb_substr($titre !== '' ? $titre : $nom, 0, 150), trim($_POST['commentaire'] ?? '') ?: null, $nouveau, $nom, (int)$f['size'], $uid]);
         suivi_notifier($db, $partic, 'Nouveau livrable', 'Livrable « ' . ($titre ?: $nom) . ' » déposé pour « ' . $eq['nom'] . ' ».', $uid);

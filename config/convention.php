@@ -83,7 +83,7 @@ function conv_rappels(PDO $db): void {
 }
 
 function conv_dossier(): string {
-    $d = __DIR__ . '/../uploads/conventions/';
+    $d = dossier_depots('conventions');
     if (!is_dir($d)) @mkdir($d, 0755, true);
     if (!file_exists($d . '.htaccess')) @file_put_contents($d . '.htaccess', "<IfModule mod_authz_core.c>\n    Require all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\n    Order allow,deny\n    Deny from all\n</IfModule>\n");
     return $d;
@@ -99,7 +99,7 @@ function conv_enregistrer_signe(PDO $db, int $conv_id, array $f): string {
     $ext = strtolower(pathinfo($f['name'], PATHINFO_EXTENSION));
     if (!in_array($ext, ['pdf', 'jpg', 'jpeg', 'png'], true)) return "Format refusé : PDF, JPG ou PNG uniquement.";
     $nom = bin2hex(random_bytes(16)) . '.' . $ext;
-    if (!move_uploaded_file($f['tmp_name'], conv_dossier() . $nom)) return "Échec de l'enregistrement du fichier.";
+    if (!deplacer_depot($f['tmp_name'], conv_dossier() . $nom)) return "Échec de l'enregistrement du fichier.";
     if (!empty($c['fichier_signe'])) @unlink(conv_dossier() . basename($c['fichier_signe']));
     $db->prepare("UPDATE conventions SET statut = 'signee', fichier_signe = ?, nom_original = ?, taille = ?, date_signature = NOW() WHERE id = ?")
        ->execute([$nom, basename($f['name']), (int)$f['size'], $conv_id]);
@@ -142,7 +142,7 @@ function conv_sauver_reglage(string $type, array $f): string {
     if (!$info || !in_array($info[2], [IMAGETYPE_PNG, IMAGETYPE_JPEG], true)) return "Format refusé : PNG ou JPG uniquement.";
     $ext = $info[2] === IMAGETYPE_PNG ? 'png' : 'jpg';
     conv_supprimer_reglage($type);
-    return move_uploaded_file($f['tmp_name'], conv_dossier() . $type . '_supnum.' . $ext) ? '' : "Échec de l'enregistrement de l'image.";
+    return deplacer_depot($f['tmp_name'], conv_dossier() . $type . '_supnum.' . $ext) ? '' : "Échec de l'enregistrement de l'image.";
 }
 function conv_envoyer_image(string $type): void {
     $n = conv_reglage_img($type);
@@ -180,7 +180,7 @@ function conv_img_signataire(array $f, string $prefix): array {
     if (!$info || !in_array($info[2], [IMAGETYPE_PNG, IMAGETYPE_JPEG], true)) return [null, "Format refusé : PNG ou JPG uniquement."];
     $nom = $prefix . '.' . ($info[2] === IMAGETYPE_PNG ? 'png' : 'jpg');
     foreach (['png', 'jpg'] as $x) @unlink(conv_dossier() . $prefix . '.' . $x);
-    return move_uploaded_file($f['tmp_name'], conv_dossier() . $nom) ? [$nom, ''] : [null, "Échec de l'enregistrement de l'image."];
+    return deplacer_depot($f['tmp_name'], conv_dossier() . $nom) ? [$nom, ''] : [null, "Échec de l'enregistrement de l'image."];
 }
 
 function conv_signer_part(PDO $db, array $c, string $nom, bool $accepte, array $files = []): string {

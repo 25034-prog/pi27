@@ -319,7 +319,9 @@ $sql_attribues = "
     JOIN etudiants et ON sa.etudiant_id = et.id
     JOIN utilisateurs u ON et.utilisateur_id = u.id
     LEFT JOIN entreprises e ON sa.entreprise_id = e.id
-    LEFT JOIN demandes_encadrement de ON de.id = (SELECT d.id FROM demandes_encadrement d WHERE d.stage_admin_id = sa.id ORDER BY FIELD(d.statut, 'acceptee', 'en_attente', 'refusee'), d.id DESC LIMIT 1)
+    LEFT JOIN (SELECT d.stage_admin_id, CAST(SUBSTRING_INDEX(GROUP_CONCAT(d.id ORDER BY FIELD(d.statut, 'acceptee', 'en_attente', 'refusee'), d.id DESC), ',', 1) AS UNSIGNED) AS id
+               FROM demandes_encadrement d GROUP BY d.stage_admin_id) choisie ON choisie.stage_admin_id = sa.id
+    LEFT JOIN demandes_encadrement de ON de.id = choisie.id
     LEFT JOIN enseignants ens ON sa.enseignant_id = ens.id
     LEFT JOIN utilisateurs en ON ens.utilisateur_id = en.id
     WHERE sa.statut = 'valide'" . searchCondition($db, $search, ["CONCAT_WS(' ', u.prenom, u.nom)", "CONCAT_WS(' ', u.nom, u.prenom)", 'et.matricule', 'e.nom_entreprise', 'sa.type_stage']) . "

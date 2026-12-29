@@ -4,7 +4,7 @@ const RS_EXT = ['pdf', 'doc', 'docx', 'xls', 'xlsx'];
 const RS_MAX = 10 * 1024 * 1024;
 
 function rs_dossier(): string {
-    $d = __DIR__ . '/../uploads/rapports_stage/';
+    $d = dossier_depots('rapports_stage');
     if (!is_dir($d)) @mkdir($d, 0755, true);
     if (!file_exists($d . '.htaccess')) @file_put_contents($d . '.htaccess', "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n");
     return $d;
@@ -37,7 +37,7 @@ function rs_deposer(PDO $db, int $etudiant_id, int $stage_admin_id, array $f, st
     if (!in_array($ext, RS_EXT, true)) return "Format non accepté. Formats autorisés : PDF, Word (.doc, .docx), Excel (.xls, .xlsx).";
     if ($f['size'] > RS_MAX) return "Le fichier est trop volumineux (maximum 10 Mo).";
     $nouveau = 'rs_' . $stage_admin_id . '_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
-    if (!move_uploaded_file($f['tmp_name'], rs_dossier() . $nouveau)) return "Impossible d'enregistrer le fichier sur le serveur.";
+    if (!deplacer_depot($f['tmp_name'], rs_dossier() . $nouveau)) return "Impossible d'enregistrer le fichier sur le serveur.";
     $q = $db->prepare("SELECT id, fichier FROM rapports_stage WHERE stage_admin_id = ? AND etudiant_id = ?"); $q->execute([$stage_admin_id, $etudiant_id]); $ancien = $q->fetch();
     $commentaire = mb_substr($commentaire, 0, 500);
     if ($ancien) {

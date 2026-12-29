@@ -25,7 +25,7 @@ $warning = '';
 // ============================================================
 // CONFIGURATION SMTP - À MODIFIER AVOS IDENTIFIANTS
 // ============================================================
-require_once __DIR__ . '/../config/smtp.php';   // identifiants dans config/smtp.php
+require_once __DIR__ . '/../config/smtp_reglages.php';   // identifiants dans config/smtp.php
 
 // ============================================================
 // FONCTION D'ENVOI D'EMAIL AVEC PHPMailer

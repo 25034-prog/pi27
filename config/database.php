@@ -19,33 +19,20 @@ if (session_status() === PHP_SESSION_ACTIVE && isset($_SESSION['user_id'])) {
     }
 }
 
+require_once __DIR__ . '/stockage.php';   // connexion + rangement des fichiers déposés
+
 class Database {
     private static $instance = null;
     private $connection = null;
     
-    private $host = 'localhost';
-    private $dbname = 'supnum_db';
-    private $username = 'root';
-    private $password = '';
-    
     private function __construct() {
         try {
-            $this->connection = new PDO(
-                "mysql:host={$this->host};dbname={$this->dbname};charset=utf8mb4",
-                $this->username,
-                $this->password,
-                [
-                    PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
-                    PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
-                    PDO::ATTR_EMULATE_PREPARES => false
-                ]
-            );
+            $this->connection = connexion_bd();   // réglages : config/connexion.php
         } catch (PDOException $e) {
             error_log("SupNum - connexion BD : " . $e->getMessage());
             http_response_code(503);
             die("La plateforme est momentanément indisponible. Réessayez dans quelques minutes.");
         }
-        try { $this->connection->exec("SET time_zone = '+00:00'"); } catch (Exception $e) {}   // même heure que PHP (Nouakchott = UTC)
         $this->miseANiveau();
     }
 

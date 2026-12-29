@@ -27,7 +27,7 @@ function sp_sauver(int $uid, string $role, string $type, array $f): string {
     if (!$info || !in_array($info[2], [IMAGETYPE_PNG, IMAGETYPE_JPEG], true)) return "Format refusé : PNG ou JPG uniquement.";
     sp_supprimer($uid, $role, $type);
     $n = 'u' . $uid . '_' . $type . '.' . ($info[2] === IMAGETYPE_PNG ? 'png' : 'jpg');
-    return move_uploaded_file($f['tmp_name'], conv_dossier() . $n) ? '' : "Échec de l'enregistrement de l'image.";
+    return deplacer_depot($f['tmp_name'], conv_dossier() . $n) ? '' : "Échec de l'enregistrement de l'image.";
 }
 /** Nom du signataire enregistré (préremplit les formulaires de signature). */
 function sp_nom_get(int $uid, string $role = ''): string {
