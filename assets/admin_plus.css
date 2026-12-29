@@ -1,0 +1,74 @@
+/* ============================================================
+   assets/admin_plus.css — Finition commune des pages de l'administration
+   Chargé par config/admin_menu.php, après les styles de chaque page.
+   Tableaux, badges, filtres par niveau, outils de liste (assets/admin_plus.js).
+   ============================================================ */
+:root { --ap-tete: #f3f6fd; --ap-ligne: #e4eaf8; --ap-survol: #f6f8fe; }
+[data-theme="dark"] { --ap-tete: #16203a; --ap-ligne: #24324f; --ap-survol: #162038; --text-muted: #8fc7a1; }
+[data-theme="dark"] .menu-group.open > .menu-group-btn { color: #9db8ff; }
+
+/* Tableaux : en-tête clair, lignes aérées, rien de coupé à droite */
+.main-content .card, .ap .card { box-shadow: 0 1px 3px rgba(13, 36, 97, .05); }
+.main-content thead th, .ap thead th { background: var(--ap-tete) !important; color: var(--text-muted) !important; font-size: 12px !important; font-weight: 700; letter-spacing: 0; text-transform: none; border-bottom: 1px solid var(--border); padding: 11px 12px; }
+.main-content tbody td, .ap tbody td { border-bottom-color: var(--ap-ligne); padding: 11px 12px; }
+.main-content tbody tr:hover > td, .ap tbody tr:hover > td { background: var(--ap-survol); }
+.main-content tbody tr:last-child > td { border-bottom: 0; }
+.main-content .card-header { border-bottom-width: 1px; }
+.main-content table select { max-width: 100%; }
+.main-content td .btn { white-space: nowrap; }
+.main-content .btn:disabled { opacity: .45; cursor: not-allowed; }
+.main-content a:focus-visible, .main-content button:focus-visible, .main-content input:focus-visible, .main-content select:focus-visible, .main-content th:focus-visible { outline: 3px solid rgba(45, 179, 74, .55); outline-offset: 2px; }
+
+/* Pastilles du menu : les mêmes sur toutes les pages */
+.sidebar .menu-badge { margin-left: auto; background: var(--green-main); color: #fff; font-size: 11px; font-weight: 700; line-height: 1; border-radius: 999px; padding: 4px 7px; }
+.sidebar .menu-badge.info { background: #fef3c7; color: #92400e; }
+.sidebar.collapsed .menu-badge { display: none; }
+
+/* Niveau d'un étudiant ou d'un projet */
+.nv { display: inline-block; padding: 3px 9px; border-radius: 7px; font-size: 12px; font-weight: 700; white-space: nowrap; background: #e6edfd; color: #1a3a8f; }
+.nv.ai { background: #efe8fd; color: #5b21b6; } .nv.cyb { background: #d9f3f1; color: #115e59; } .nv.mst { background: #fef3c7; color: #92400e; }
+[data-theme="dark"] .nv { background: #1f2f57; color: #c5d4fa; } [data-theme="dark"] .nv.ai { background: #35245c; color: #ddd0fb; } [data-theme="dark"] .nv.cyb { background: #123f3c; color: #a7ebe4; } [data-theme="dark"] .nv.mst { background: #4a3410; color: #fde68a; }
+.ap-lien { color: var(--text-sec); font-weight: 700; text-decoration: none; white-space: nowrap; } .ap-lien:hover { text-decoration: underline; }
+.ap-gris { color: var(--text-muted); }
+
+/* Titre de page avec ses actions à droite */
+.ap-titre { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 18px; }
+.ap-titre .page-title { margin: 0; } .ap-titre > div:last-child { display: flex; gap: 8px; flex-wrap: wrap; }
+.ap-btn { display: inline-flex; align-items: center; gap: 7px; padding: 9px 14px; border: 1px solid var(--border); border-radius: 9px; background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; text-decoration: none; cursor: pointer; font-family: inherit; }
+.ap-btn:hover { border-color: var(--blue-main); }
+.ap-btn.fort { background: var(--blue-main); border-color: var(--blue-main); color: #fff; } .ap-btn.fort:hover { background: var(--blue-dark); }
+
+/* Filtres : une ligne par question (cycle, niveau, semestre, filière) */
+.nu-barre { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius, 14px); padding: 14px 16px; margin-bottom: 16px; box-shadow: 0 1px 3px rgba(13, 36, 97, .05); }
+.nu-ligne { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.nu-ligne + .nu-ligne { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--ap-ligne); }
+.nu-ligne > b { width: 84px; font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.nu-btn { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border: 1px solid transparent; border-radius: 9px; color: var(--text); font-size: 14px; font-weight: 600; text-decoration: none; }
+.nu-btn span { font-size: 12px; font-weight: 600; color: var(--text-muted); font-variant-numeric: tabular-nums; }
+.nu-btn:hover { background: var(--ap-tete); }
+.nu-btn.actif { background: var(--blue-main); color: #fff; } .nu-btn.actif span { color: #d6e0fb; }
+.nu-suite { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--ap-ligne); display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.nu-suite form { display: flex; gap: 8px; flex: 1; min-width: 260px; }
+.nu-suite input[type=text] { flex: 1; min-width: 0; padding: 10px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text); font-size: 14px; }
+
+/* Outils de liste : filtre, tri, pages, export (admin_plus.js) */
+.lp-outils, .lp-pied { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.lp-outils { margin-bottom: 12px; } .lp-pied { margin-top: 12px; justify-content: space-between; font-size: 13px; color: var(--text-muted); }
+.lp-outils input { flex: 1; min-width: 190px; max-width: 380px; padding: 9px 12px; border: 1px solid var(--border); border-radius: 9px; background: var(--bg); color: var(--text); font-size: 13px; }
+.lp-outils .lp-droite { margin-left: auto; display: flex; gap: 8px; }
+.lp-pages { display: flex; gap: 4px; align-items: center; flex-wrap: wrap; }
+.lp-pages button { min-width: 34px; height: 34px; padding: 0 8px; border: 1px solid transparent; border-radius: 8px; background: none; color: var(--text); font: inherit; font-weight: 600; cursor: pointer; }
+.lp-pages button:hover:not(:disabled) { background: var(--ap-tete); } .lp-pages button[aria-current] { background: var(--blue-main); color: #fff; } .lp-pages button:disabled { opacity: .35; cursor: default; }
+.lp-pied select { margin-left: 6px; padding: 6px 8px; border: 1px solid var(--border); border-radius: 8px; background: var(--surface); color: var(--text); font-family: inherit; }
+table[data-liste] th.lp-tri { cursor: pointer; user-select: none; white-space: nowrap; }
+table[data-liste] th.lp-tri::after { content: '↕'; margin-left: 5px; opacity: .35; } table[data-liste] th[aria-sort=ascending]::after { content: '↑'; opacity: 1; } table[data-liste] th[aria-sort=descending]::after { content: '↓'; opacity: 1; }
+.lp-coche { font-size: 13px; font-weight: 600; color: var(--text-muted); }
+.lp-vide { padding: 28px; text-align: center; color: var(--text-muted); font-size: 14px; }
+
+/* Barre d'action au bas des listes à cocher */
+.main-content .fm-action { margin: 12px -20px -20px; padding: 12px 20px; border-radius: 0 0 14px 14px; box-shadow: 0 -4px 14px rgba(13, 36, 97, .06); z-index: 5; }
+
+@media (max-width: 700px) { .nu-ligne > b { width: 100%; } .lp-outils input { max-width: none; flex-basis: 100%; } .lp-outils .lp-droite { margin-left: 0; } }
+@media print { .sidebar, .navbar, .nu-barre, .lp-outils, .lp-pied, .fm-action, .ap-titre > div:last-child, .sb-overlay { display: none !important; } .main-content { margin: 0 !important; } .page-inner { padding: 0 !important; } .table-wrap { overflow: visible !important; } }
+@media (prefers-reduced-motion: reduce) { .main-content *, .sidebar * { transition: none !important; } }
+tr[hidden], table[hidden], .lp-outils:empty { display: none !important; }
