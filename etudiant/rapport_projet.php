@@ -24,7 +24,7 @@ $etudiant_id = (int)$etu['id'];
 $semestre_etudiant = $etu['niveau'];
 
 // Dossier de stockage (protégé par .htaccess, accès uniquement via cette page)
-$dossier = __DIR__ . '/../uploads/rapports_projets/';
+$dossier = dossier_depots('rapports_projets');
 if (!is_dir($dossier)) { @mkdir($dossier, 0755, true); }
 if (!file_exists($dossier . '.htaccess')) {
     @file_put_contents($dossier . '.htaccess', "<IfModule mod_authz_core.c>\nRequire all denied\n</IfModule>\n<IfModule !mod_authz_core.c>\nOrder allow,deny\nDeny from all\n</IfModule>\n");
@@ -89,7 +89,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'depos
             $error = "Le fichier est trop volumineux (maximum 10 Mo).";
         } else {
             $nouveau = 'rp_' . $equipe_id . '_' . time() . '_' . bin2hex(random_bytes(4)) . '.' . $ext;
-            if (!move_uploaded_file($f['tmp_name'], $dossier . $nouveau)) {
+            if (!deplacer_depot($f['tmp_name'], $dossier . $nouveau)) {
                 $error = "Impossible d'enregistrer le fichier sur le serveur.";
             } else {
                 $commentaire = trim($_POST['commentaire'] ?? '');

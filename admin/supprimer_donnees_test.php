@@ -58,7 +58,7 @@ function dt_supprimer(PDO $db, array $r): void {
     };
     $fichiers = function (string $table, string $condition, string $dossier) use ($db) {
         if (!dt_existe($db, $table, 'fichier')) return;
-        foreach ($db->query("SELECT fichier FROM `$table` WHERE $condition")->fetchAll(PDO::FETCH_COLUMN) as $f) if ((string)$f !== '') @unlink(__DIR__ . "/../uploads/$dossier/" . basename($f));
+        foreach ($db->query("SELECT fichier FROM `$table` WHERE $condition")->fetchAll(PDO::FETCH_COLUMN) as $f) if ((string)$f !== '') @unlink(dossier_depots($dossier) . basename($f));
     };
     $q = dt_in($r['equipes']); $g = dt_in($r['groupes']);
     if (dt_existe($db, 'suivi_livrables', 'fichier')) $fichiers('suivi_livrables', "(type_equipe = 'interne' AND equipe_id IN ($q)) OR (type_equipe = 'partenaire' AND equipe_id IN ($g))", 'livrables');

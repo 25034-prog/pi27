@@ -189,7 +189,7 @@ function cs_enregistrer_signe(PDO $db, int $id, array $f): string {
     $ext = strtolower(pathinfo($f['name'], PATHINFO_EXTENSION));
     if (!in_array($ext, ['pdf', 'jpg', 'jpeg', 'png'], true)) return "Format refusé : PDF, JPG ou PNG uniquement.";
     $nom = 'cs_' . bin2hex(random_bytes(16)) . '.' . $ext;
-    if (!move_uploaded_file($f['tmp_name'], conv_dossier() . $nom)) return "Échec de l'enregistrement du fichier.";
+    if (!deplacer_depot($f['tmp_name'], conv_dossier() . $nom)) return "Échec de l'enregistrement du fichier.";
     if (!empty($c['fichier_signe'])) @unlink(conv_dossier() . basename($c['fichier_signe']));
     $db->prepare("UPDATE conventions_stage SET statut = 'signee', fichier_signe = ?, nom_original = ?, taille = ?, date_depot = NOW() WHERE id = ?")
        ->execute([$nom, basename($f['name']), (int)$f['size'], $id]);

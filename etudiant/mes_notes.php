@@ -16,8 +16,7 @@ $user_id = $_SESSION['user_id'];
 // Récupérer l'étudiant et son équipe
 $stmt = $db->prepare("SELECT e.id as etudiant_id, e.niveau, eq.id as equipe_id, eq.nom as equipe_nom 
                       FROM etudiants e
-                      LEFT JOIN membres_equipe me ON e.id = me.etudiant_id
-                         AND me.equipe_id IN (SELECT id FROM equipes WHERE archivee = 0)
+                      LEFT JOIN (SELECT m.id, m.etudiant_id, m.equipe_id FROM membres_equipe m JOIN equipes q ON q.id = m.equipe_id AND q.archivee = 0) me ON e.id = me.etudiant_id
                       LEFT JOIN equipes eq ON me.equipe_id = eq.id
                       WHERE e.utilisateur_id = ?
                       ORDER BY me.id DESC LIMIT 1");

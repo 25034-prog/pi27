@@ -79,7 +79,7 @@ function jury_expirer(PDO $db): void {
 require_once __DIR__ . '/jury_stage.php';
 
 // --- Envoi d'email (PHPMailer, mêmes paramètres SMTP que etudiant/equipe.php) ---
-require_once __DIR__ . '/smtp.php';
+require_once __DIR__ . '/smtp_reglages.php';
 
 $GLOBALS['jury_derniere_erreur'] = '';
 function jury_derniere_erreur(): string { return $GLOBALS['jury_derniere_erreur'] ?? ''; }

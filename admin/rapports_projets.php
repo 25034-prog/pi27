@@ -10,7 +10,7 @@ if (!isset($_SESSION['user_id']) || $_SESSION['user_role'] !== 'administrateur')
 $db = getDB();
 $message = '';
 $error = '';
-$dossier = __DIR__ . '/../uploads/rapports_projets/';
+$dossier = dossier_depots('rapports_projets');
 
 // ---------- Téléchargement ----------
 if (isset($_GET['telecharger'])) {

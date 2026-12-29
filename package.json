@@ -1,0 +1,6 @@
+{
+  "name": "supnum-gpis",
+  "private": true,
+  "description": "Fichier lu par Vercel pour choisir la version de Node.js. Non utilisé sur WAMP.",
+  "engines": { "node": "22.x" }
+}

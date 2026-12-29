@@ -1,0 +1,15 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": null,
+  "regions": ["fra1"],
+  "buildCommand": "mkdir -p public && cp -r assets logo.png manifest.json sw.js offline.html public/",
+  "outputDirectory": "public",
+  "functions": {
+    "api/index.php": { "runtime": "vercel-php@0.8.0", "maxDuration": 120 }
+  },
+  "routes": [
+    { "src": "/(?:admin|direction|enseignant|entreprise|etudiant|partenariat)/logo\\.png", "dest": "/logo.png" },
+    { "src": "/(assets/.+|logo\\.png|manifest\\.json|sw\\.js|offline\\.html)", "dest": "/$1" },
+    { "src": "/(.*)", "dest": "/api/index.php" }
+  ]
+}

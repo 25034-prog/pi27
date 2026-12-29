@@ -8,7 +8,8 @@
 // - Les fichiers ne sont jamais accessibles par une URL directe (.htaccess) : ils passent par donnees_partenariat.php.
 // ============================================================
 
-const DP_DOSSIER = __DIR__ . '/../uploads/donnees_partenariat/';
+require_once __DIR__ . '/stockage.php';
+define('DP_DOSSIER', dossier_depots('donnees_partenariat'));
 const DP_TAILLE_MAX = 50 * 1024 * 1024;   // 50 Mo (limité aussi par upload_max_filesize de PHP)
 
 function dp_extensions(): array {
@@ -85,7 +86,7 @@ function dp_deposer(PDO $db, int $projet_id, int $uid, array $files): array {
         $taille = (int)$files['size'][$i];
         if ($taille > dp_taille_max()) { $err[] = "$nom_original : trop volumineux (max " . dp_taille_txt(dp_taille_max()) . ")."; continue; }
         $nouveau = 'dp_' . $projet_id . '_' . time() . '_' . bin2hex(random_bytes(6)) . '.' . $ext;
-        if (!move_uploaded_file($files['tmp_name'][$i], DP_DOSSIER . $nouveau)) { $err[] = "$nom_original : impossible d'enregistrer le fichier."; continue; }
+        if (!deplacer_depot($files['tmp_name'][$i], DP_DOSSIER . $nouveau)) { $err[] = "$nom_original : impossible d'enregistrer le fichier."; continue; }
         $db->prepare("INSERT INTO donnees_partenariat (projet_id, fichier, nom_original, taille, depose_par) VALUES (?, ?, ?, ?, ?)")
            ->execute([$projet_id, $nouveau, $nom_original, $taille, $uid]);
         $ok++;
